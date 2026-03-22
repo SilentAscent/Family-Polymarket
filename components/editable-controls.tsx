@@ -37,8 +37,8 @@ export function EditableControls({
   }
 
   return (
-    <Card className="space-y-5">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+    <Card className="min-w-0 space-y-5 overflow-hidden">
+      <div className="min-w-0 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <SectionHeading
           eyebrow="Live controls"
           title="Current editable state"

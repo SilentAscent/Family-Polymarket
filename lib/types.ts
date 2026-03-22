@@ -38,5 +38,5 @@ export interface MarketQuote {
   price: number;
   asOf: string;
   note: string;
-  source: 'mock';
+  source: 'seed';
 }

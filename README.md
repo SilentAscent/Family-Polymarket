@@ -1,80 +1,60 @@
 # Top Economist 2026
 
-Top Economist 2026 is a polished family dashboard for your 2026 prediction contest. It now supports both **live tracking** and a **year-end final scoring view**, while staying mock-based so a real market API can be plugged in later without rewriting the UI.
+Top Economist 2026 is a static Next.js dashboard for a family prediction contest. It keeps the current broadcast-style UI and leaderboard experience, but now builds as a pure static export for free deployment on GitHub Pages.
 
-## What is new in this version
+## Static-site setup
 
-- A simple market-data service layer in `lib/market-data.ts`
-- A mock API route at `/api/market/sp500`
-- A richer monthly snapshot model for historical records
-- Side-prediction outcomes marked as `Pending`, `True`, or `False`
-- A seeded year-end final scoring section
-- Clear separation between:
-  - live editable dashboard state
-  - historical monthly snapshots
-  - seeded final-year review data
+- Uses `output: "export"` in `next.config.ts`
+- Uses seeded local data from `data/predictions.ts`
+- Does not require a server, SSR, API routes, or Vercel
+- Builds to the `out/` folder for GitHub Pages
+- Supports deployment under a GitHub Pages repo subpath such as `/Family-Polymarket/`
 
-## Owner Quick Start
+## What is in the app
 
-If you are not technical, this is the shortest version:
+- Live dashboard controls powered by local seeded contest data
+- Family S&P 500 predictions and rate-direction calls
+- Historical monthly snapshots
+- Seeded final-year scoring view
+- GitHub Actions workflow for automatic GitHub Pages deployment
 
-1. Ask someone to run `npm install` one time.
-2. Start the app with `npm run dev`.
-3. Open `http://localhost:3000`.
-4. Update the live fields in the dashboard whenever you want a fresh leaderboard.
-5. Use **Refresh from mock feed** to load the seeded S&P number from the built-in mock API route.
+## Data editing
 
-## Where to edit things
+Edit [data/predictions.ts](./data/predictions.ts) to update the published site content.
 
-### Live dashboard defaults
-Edit `marketSeed` in `data/predictions.ts` if you want to change:
-- the starting S&P baseline
-- the seeded current S&P value
-- the current note/date label
-- the current actual rate direction
-- the live commentary
+### `marketSeed`
 
-### Family predictions
-Edit `familyPredictions` in `data/predictions.ts` if you want to change:
+Use this for:
+
+- starting S&P baseline
+- current seeded S&P value
+- current date label
+- current Fed/rate direction
+- current market commentary
+
+### `familyPredictions`
+
+Use this for:
+
 - names
 - S&P targets
 - rate-direction calls
 - side predictions
-- whether each side prediction is `Pending`, `True`, or `False`
+- side prediction statuses
 
-### Historical snapshots
-Edit `monthlySnapshots` in `data/predictions.ts` if you want to add new monthly checkpoints.
+### `monthlySnapshots`
 
-### Year-end final view
-Edit `finalYearReview` in `data/predictions.ts` when you are ready to publish final official results.
+Use this for:
 
-## How scoring works
+- adding or revising historical checkpoints
 
-### Live leaderboard
-The live leaderboard is intentionally simple:
-1. Every person with an S&P target gets a gap score based on how far their target is from the current actual YTD return.
-2. Smaller gap = better rank.
-3. A correct rate-direction call gets a tiny bonus.
-4. An incorrect rate-direction call gets a tiny penalty.
-5. People without a market target still appear, but rank below people who submitted one.
+### `finalYearReview`
 
-### Final year-end leaderboard
-The final leaderboard uses the same market logic, but can also include resolved side predictions:
-- `True` side predictions slightly help the final score.
-- `False` side predictions slightly hurt the final score.
-- `Pending` predictions do not affect scoring yet.
+Use this for:
 
-## Architecture overview
+- publishing the seeded or final year-end results view
 
-- `app/` – Next.js pages and API routes
-- `app/api/market/sp500/route.ts` – mock S&P 500 endpoint
-- `components/` – reusable dashboard building blocks
-- `data/` – contest seed data, monthly snapshots, and final review data
-- `lib/market-data.ts` – service layer for fetching market data
-- `lib/scoring.ts` – leaderboard and final scoring logic
-- `lib/types.ts` – shared UI/service types
-
-## Local setup
+## Local development
 
 1. Install dependencies:
 
@@ -82,22 +62,88 @@ The final leaderboard uses the same market logic, but can also include resolved 
    npm install
    ```
 
-2. Start the development server:
+2. Start the dev server:
 
    ```bash
    npm run dev
    ```
 
-3. Open the app in your browser:
+3. Open:
 
    ```text
    http://localhost:3000
    ```
 
-## Future Enhancements
+## Local production build
 
-- Replace the mock feed with a real market API provider
-- Persistent data storage for live updates and audit history
-- Admin tools for publishing official monthly and year-end results
-- Event-resolution workflow for side predictions
-- Year-over-year competition archive
+Build the static site locally:
+
+```bash
+npm run build
+```
+
+The generated static files will be in `out/`.
+
+## GitHub Pages deployment
+
+These steps publish the site from a public GitHub repository and produce a shareable GitHub Pages URL.
+
+1. Push this project to a public GitHub repository.
+2. Commit the included workflow at `.github/workflows/deploy.yml`.
+3. In GitHub, open `Settings` -> `Pages`.
+4. Under `Build and deployment`, set `Source` to `GitHub Actions`.
+5. Make sure your default branch is `main`, or update the workflow if you use a different branch.
+6. Push to `main`.
+7. Wait for the `Deploy to GitHub Pages` workflow to finish.
+8. Open the published URL shown in the workflow summary or Pages settings.
+
+Your final URL will look like:
+
+```text
+https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY_NAME/
+```
+
+Example:
+
+```text
+https://joey-ogara.github.io/Family-Polymarket/
+```
+
+## How GitHub Pages subpath support works
+
+The app reads the repository name during the GitHub Actions build and automatically sets:
+
+- `basePath`
+- `assetPrefix`
+- `trailingSlash`
+
+That makes routes and static assets work correctly when the site is hosted under a repo subpath instead of the domain root.
+
+For local development, no subpath is applied, so the app still runs at:
+
+```text
+http://localhost:3000
+```
+
+## Project structure
+
+- `app/` - Next.js app router pages
+- `components/` - reusable UI and dashboard sections
+- `data/` - seeded contest content
+- `lib/` - scoring, formatting, calculations, and local market data helpers
+- `.github/workflows/deploy.yml` - GitHub Pages deployment workflow
+
+## Verification
+
+Run both checks before pushing:
+
+```bash
+npm run typecheck
+npm run lint
+```
+
+## Notes
+
+- GitHub Pages is static hosting only, so this project no longer uses API routes.
+- The “Reload seeded data” button reloads the local seeded market snapshot from `data/predictions.ts`.
+- If you rename the GitHub repository later, the published Pages URL will change to match the new repo name.

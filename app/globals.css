@@ -3,7 +3,14 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+  --bg-base: #08090c;
+  --text-primary: #f6f1e8;
+  --text-secondary: #c4baac;
+  --text-muted: #8e8579;
+  --accent-primary: #ff6b2c;
+  --accent-secondary: #ffb36b;
+  --accent-cool: #86d7ff;
 }
 
 * {
@@ -12,20 +19,29 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f8fafc;
-  color: #0f172a;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  background:
+    radial-gradient(circle at top left, rgba(255, 107, 44, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 12%, rgba(134, 215, 255, 0.1), transparent 22%),
+    linear-gradient(180deg, #0d0f13 0%, #08090c 48%, #111319 100%);
+  color: var(--text-primary);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(37, 99, 235, 0.18);
+  background: rgba(255, 107, 44, 0.35);
+  color: #fff5eb;
 }
 
 button,
@@ -33,4 +49,9 @@ input,
 select,
 textarea {
   font: inherit;
+  font-size: 16px;
+}
+
+a {
+  color: inherit;
 }

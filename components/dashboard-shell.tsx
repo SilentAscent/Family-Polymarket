@@ -98,26 +98,44 @@ export function DashboardShell() {
     {
       title: 'Current Leader',
       value: currentLeader?.name ?? 'TBD',
-      detail: currentLeader ? `Score ${formatScore(currentLeader.score)} • ${currentLeader.status}` : 'No leaderboard yet',
+      detail: currentLeader ? `Score ${formatScore(currentLeader.score)} / ${currentLeader.status}` : 'No leaderboard yet',
       icon: BadgeDollarSign,
     },
     {
       title: 'Bull vs Bear Spread',
-      value: bullBearSpread !== null ? formatPercent(bullBearSpread, 1) : '—',
+      value: bullBearSpread !== null ? formatPercent(bullBearSpread, 1) : '--',
       detail: 'Distance between the highest and lowest market calls',
       icon: BarChart3,
     },
     {
       title: 'Average Family Call',
-      value: averagePrediction !== null ? formatPercent(averagePrediction, 1) : '—',
+      value: averagePrediction !== null ? formatPercent(averagePrediction, 1) : '--',
       detail: `${submittedTargets.length} family members submitted a market target`,
       icon: Sparkles,
     },
   ];
 
   return (
-    <main className="min-h-screen bg-hero text-slate-900">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+    <main className="min-h-screen text-[var(--text-primary)]">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-3 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+        <section className="rounded-[1.7rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(255,107,44,0.08),transparent_40%)] px-4 py-4 shadow-panel backdrop-blur sm:rounded-[2rem] sm:px-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-2">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-[var(--accent-secondary)]">
+                Family Polymarket
+              </p>
+              <p className="max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
+                A broadcast-inspired redesign with stronger hierarchy, darker atmosphere, and the same live scoring tools underneath.
+              </p>
+            </div>
+            <div className="grid gap-3 text-sm text-[var(--text-secondary)] sm:grid-cols-3">
+              <QuickStat label="Submitted targets" value={`${submittedTargets.length}`} />
+              <QuickStat label="Live leader" value={currentLeader?.name ?? 'TBD'} />
+              <QuickStat label="Actual YTD" value={formatPercent(actualYtdPct, 2)} />
+            </div>
+          </div>
+        </section>
+
         <HeroBanner dashboardState={liveState} />
         <KpiGrid items={kpis} />
 
@@ -144,5 +162,14 @@ export function DashboardShell() {
         <FinalScoringView entries={finalLeaderboard} finalReview={finalYearReview} finalYtdPct={finalYtdPct} />
       </div>
     </main>
+  );
+}
+
+function QuickStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-[1.25rem] border border-white/10 bg-white/5 px-4 py-3">
+      <p className="text-[0.64rem] uppercase tracking-[0.24em] text-[var(--text-muted)]">{label}</p>
+      <p className="mt-1 font-[var(--font-display)] text-base text-[var(--text-primary)] sm:text-lg">{value}</p>
+    </div>
   );
 }

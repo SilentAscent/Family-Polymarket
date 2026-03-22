@@ -42,30 +42,30 @@ export function EditableControls({
         <SectionHeading
           eyebrow="Live controls"
           title="Current editable state"
-          description="This panel controls the live scoreboard only. Historical monthly snapshots and final-year scoring stay separate below."
+          description="This panel drives the live scoreboard only. Historical checkpoints and final scoring stay separated below, and the reload button uses local seeded data only."
         />
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <button
             type="button"
             onClick={handleRefreshFromMockFeed}
             disabled={refreshState === 'loading'}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[1.3rem] border border-[var(--accent-primary)]/35 bg-[var(--accent-primary)] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#ff7c45] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
           >
             <RefreshCw className={`h-4 w-4 ${refreshState === 'loading' ? 'animate-spin' : ''}`} />
-            Refresh from mock feed
+            Reload seeded data
           </button>
           {refreshState === 'error' ? (
-            <Pill tone="warn">Mock feed unavailable</Pill>
+            <Pill tone="warn">Seeded data unavailable</Pill>
           ) : refreshState === 'success' ? (
-            <Pill tone="good">Mock feed synced</Pill>
+            <Pill tone="good">Seeded data loaded</Pill>
           ) : (
-            <Pill>Live state only</Pill>
+            <Pill>Static site ready</Pill>
           )}
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-2 text-sm font-medium text-slate-700">
+        <label className="space-y-2 text-sm font-medium text-[var(--text-secondary)]">
           Current S&amp;P 500
           <input
             type="number"
@@ -76,10 +76,10 @@ export function EditableControls({
                 currentSp500: Number(event.target.value),
               }))
             }
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-accent focus:bg-white"
+            className="min-h-12 w-full rounded-[1.3rem] border border-white/10 bg-black/20 px-4 py-3 text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] focus:bg-black/30"
           />
         </label>
-        <label className="space-y-2 text-sm font-medium text-slate-700">
+        <label className="space-y-2 text-sm font-medium text-[var(--text-secondary)]">
           Current value note
           <input
             type="text"
@@ -90,10 +90,10 @@ export function EditableControls({
                 currentValueNote: event.target.value,
               }))
             }
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-accent focus:bg-white"
+            className="min-h-12 w-full rounded-[1.3rem] border border-white/10 bg-black/20 px-4 py-3 text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] focus:bg-black/30"
           />
         </label>
-        <label className="space-y-2 text-sm font-medium text-slate-700">
+        <label className="space-y-2 text-sm font-medium text-[var(--text-secondary)]">
           Actual rate direction
           <select
             value={liveState.actualRateDirection}
@@ -103,7 +103,7 @@ export function EditableControls({
                 actualRateDirection: event.target.value as RateDirection,
               }))
             }
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-accent focus:bg-white"
+            className="min-h-12 w-full rounded-[1.3rem] border border-white/10 bg-black/20 px-4 py-3 text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] focus:bg-black/30"
           >
             {rateOptions.map((rateOption) => (
               <option key={rateOption} value={rateOption}>
@@ -112,7 +112,7 @@ export function EditableControls({
             ))}
           </select>
         </label>
-        <label className="space-y-2 text-sm font-medium text-slate-700">
+        <label className="space-y-2 text-sm font-medium text-[var(--text-secondary)]">
           Rate note
           <input
             type="text"
@@ -123,11 +123,11 @@ export function EditableControls({
                 rateDirectionNote: event.target.value,
               }))
             }
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-accent focus:bg-white"
+            className="min-h-12 w-full rounded-[1.3rem] border border-white/10 bg-black/20 px-4 py-3 text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] focus:bg-black/30"
           />
         </label>
       </div>
-      <label className="block space-y-2 text-sm font-medium text-slate-700">
+      <label className="block space-y-2 text-sm font-medium text-[var(--text-secondary)]">
         Market commentary
         <textarea
           value={liveState.marketCommentary}
@@ -138,7 +138,7 @@ export function EditableControls({
             }))
           }
           rows={4}
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-accent focus:bg-white"
+          className="w-full rounded-[1.3rem] border border-white/10 bg-black/20 px-4 py-3 text-[var(--text-primary)] outline-none transition focus:border-[var(--accent-primary)] focus:bg-black/30"
         />
       </label>
     </Card>
